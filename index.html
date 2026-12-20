@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rohan Vernekar, software engineer." />
+  <title>Rohan Vernekar — Software Engineer</title>
+  <style>
+    :root {
+      --canvas: #eceae4; --paper: #fcfbf8; --ink: #20201e; --quiet: #716f69;
+      --hairline: #d9d6ce; --chip: #efede7; --mark: #d86745; --toggle: #20201e;
+    }
+    [data-theme="dark"] {
+      --canvas: #1c1c1a; --paper: #292927; --ink: #f2f0e9; --quiet: #b8b5ad;
+      --hairline: #484743; --chip: #363633; --mark: #ed8a69; --toggle: #f2f0e9;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--canvas); }
+    body {
+      min-height: 100vh; margin: 0; padding: clamp(18px, 4vw, 56px); background: var(--canvas); color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; transition: background-color 180ms ease, color 180ms ease;
+    }
+    .profile {
+      width: min(100%, 980px); margin: 0 auto; border: 1px solid var(--hairline); background: var(--paper);
+      box-shadow: 10px 12px 0 rgba(32, 32, 30, .08); transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .intro-layout { display: grid; grid-template-columns: minmax(230px, .8fr) minmax(0, 1.5fr); }
+    .sidebar { min-height: 485px; padding: clamp(25px, 4vw, 42px); display: flex; flex-direction: column; border-right: 1px solid var(--hairline); }
+    .monogram { display: grid; place-items: center; width: 72px; height: 72px; background: var(--ink); color: var(--paper); font: 1.85rem Georgia, "Times New Roman", serif; letter-spacing: -.12em; }
+    .sidebar-middle { margin-top: auto; padding: 30px 0; border-top: 1px solid var(--hairline); }
+    .sidebar-title, .section-kicker { margin: 0 0 8px; color: var(--quiet); font-size: .69rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .sidebar-note { max-width:18ch; margin: 0; font: 1.2rem/1.2 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .availability { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--quiet); font-size: .78rem; letter-spacing: .04em; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mark); }
+    .location { margin: 10px 0 0; color: var(--quiet); font-size: .82rem; }
+    .main-content { padding: clamp(25px, 5vw, 54px); }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .top-actions { display: flex; align-items: center; gap: 16px; }
+    .label { margin: 0; color: var(--quiet); font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .theme-toggle, .filter-button, .project-link { font: inherit; cursor: pointer; }
+    .projects-toggle { padding: 0; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--mark); font: inherit; font-size: .75rem; font-weight: 700; cursor: pointer; }
+    .projects-toggle:hover { color: var(--ink); }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--toggle); font-size: .75rem; font-weight: 700; }
+    .theme-toggle:hover { color: var(--mark); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
+    h1 { max-width: 8ch; margin: clamp(44px, 8vw, 80px) 0 12px; font: 400 clamp(2.75rem, 7vw, 5rem)/.88 Georgia, "Times New Roman", serif; letter-spacing: -.075em; }
+    .role { margin: 0; color: var(--mark); font-size: clamp(.9rem, 1.8vw, 1rem); font-weight: 700; }
+    .intro { max-width: 43ch; margin: 34px 0 0; color: var(--quiet); font-size: clamp(1.1rem, 2vw, 1.24rem); line-height: 1.58; }
+    .skills { margin-top: 38px; padding-top: 19px; border-top: 1px solid var(--hairline); }
+    .skills-heading { margin: 0 0 14px; font-size: .72rem; letter-spacing: .11em; text-transform: uppercase; }
+    .skill-list, .tech-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .skill-list li, .tech-list li { padding: 8px 10px; background: var(--chip); font-size: .84rem; font-weight: 650; }
+    .showcase { padding: clamp(28px, 5vw, 54px); border-top: 1px solid var(--hairline); }
+    .showcase-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .showcase-title { margin: 0; font: 400 clamp(2rem, 4vw, 3rem)/.95 Georgia, "Times New Roman", serif; letter-spacing: -.06em; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 28px 0 24px; }
+    .filter-button { padding: 8px 11px; border: 1px solid var(--hairline); background: transparent; color: var(--ink); font-size: .78rem; font-weight: 700; transition: transform 160ms ease, background-color 160ms ease, color 160ms ease; }
+    .filter-button:hover { transform: translateY(-2px); border-color: var(--mark); }
+    .filter-button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .project-card { display: flex; flex-direction: column; min-height: 250px; padding: 22px; border: 1px solid var(--hairline); background: var(--paper); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--mark); box-shadow: 5px 6px 0 rgba(216, 103, 69, .12); }
+    .project-card[hidden] { display: none; }
+    .project-number { margin: 0 0 28px; color: var(--mark); font-size: .72rem; font-weight: 700; }
+    .project-card h3 { margin: 0; font: 400 1.48rem/1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    .project-description { margin: 13px 0 18px; color: var(--quiet); font-size: .92rem; line-height: 1.55; }
+    .tech-list { margin-top: auto; }
+    .tech-list li { padding: 5px 7px; font-size: .7rem; }
+    .project-links { display: flex; gap: 14px; margin-top: 19px; }
+    .project-link { color: var(--ink); font-size: .76rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--ink); transition: color 160ms ease, transform 160ms ease; }
+    .project-link:hover { color: var(--mark); transform: translateY(-1px); }
+    .empty-state { grid-column: 1 / -1; margin: 0; padding: 18px 0; color: var(--quiet); }
+    @media (max-width: 760px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { body { padding: 16px; } .intro-layout { grid-template-columns: 1fr; } .sidebar { min-height: auto; padding: 24px; flex-direction: row; align-items: center; border-right: 0; border-bottom: 1px solid var(--hairline); } .sidebar-middle { display: none; } .sidebar-bottom { text-align: right; } .availability { justify-content: flex-end; } .main-content, .showcase { padding: 28px 24px 32px; } h1 { margin-top: 48px; } .showcase-heading { align-items: flex-start; flex-direction: column; } }
+    @media (max-width: 460px) { .projects { grid-template-columns: 1fr; } .project-card { min-height: 220px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="profile" aria-labelledby="profile-name">
+    <div class="intro-layout">
+      <aside class="sidebar">
+        <div class="monogram" aria-label="Rohan Vernekar initials">RV</div>
+        <div class="sidebar-middle"><p class="sidebar-title">Engineering principle</p><p class="sidebar-note">Make it work, make it right, make it better.</p></div>
+        <div class="sidebar-bottom"><p class="availability">Open to select projects</p><p class="location">Building reliable software, remotely</p></div>
+      </aside>
+      <section class="main-content">
+        <div class="topline"><p class="label">Personal profile / 01</p><div class="top-actions"><button class="projects-toggle" type="button" aria-controls="project-showcase" aria-expanded="false">Explore projects</button><button class="theme-toggle" type="button" aria-label="Switch to dark mode"><span aria-hidden="true">◐</span> Theme</button></div></div>
+        <h1 id="profile-name">Rohan<br />Vernekar</h1>
+        <p class="role">Software Engineer</p>
+        <p class="intro">I design and build dependable software systems that solve real problems. My work spans thoughtful interfaces, robust application logic, and maintainable code that helps products evolve with confidence.</p>
+        <section class="skills" aria-labelledby="skills-heading"><h2 class="skills-heading" id="skills-heading">Selected strengths</h2><ul class="skill-list"><li>Full-stack Development</li><li>System Design</li><li>Problem Solving</li></ul></section>
+      </section>
+    </div>
+    <section class="showcase" id="project-showcase" aria-labelledby="projects-heading" hidden>
+      <div class="showcase-heading"><div><p class="section-kicker">Selected work</p><h2 class="showcase-title" id="projects-heading">Project showcase</h2></div></div>
+      <div class="filters" role="group" aria-label="Filter projects by technology">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-filter="react" aria-pressed="false">React</button>
+        <button class="filter-button" type="button" data-filter="typescript" aria-pressed="false">TypeScript</button>
+        <button class="filter-button" type="button" data-filter="node" aria-pressed="false">Node.js</button>
+        <button class="filter-button" type="button" data-filter="python" aria-pressed="false">Python</button>
+      </div>
+      <div class="projects" aria-live="polite">
+        <article class="project-card" data-technologies="react typescript node"><p class="project-number">01 / Web platform</p><h3>Delivery Desk</h3><p class="project-description">A dispatch workspace that gives operations teams a clear view of active deliveries, exceptions, and next actions.</p><ul class="tech-list" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Node.js</li></ul><div class="project-links"><a class="project-link" href="https://github.com/your-username/delivery-desk" target="_blank" rel="noopener noreferrer">GitHub placeholder</a><a class="project-link" href="https://your-demo-domain.example/delivery-desk" target="_blank" rel="noopener noreferrer">Demo placeholder</a></div></article>
+        <article class="project-card" data-technologies="python typescript"><p class="project-number">02 / Data tool</p><h3>Signal Report</h3><p class="project-description">A reporting tool that turns incoming operational data into scheduled summaries and focused, actionable insights.</p><ul class="tech-list" aria-label="Technologies"><li>Python</li><li>TypeScript</li><li>REST API</li></ul><div class="project-links"><a class="project-link" href="https://github.com/your-username/signal-report" target="_blank" rel="noopener noreferrer">GitHub placeholder</a><a class="project-link" href="https://your-demo-domain.example/signal-report" target="_blank" rel="noopener noreferrer">Demo placeholder</a></div></article>
+        <article class="project-card" data-technologies="react node"><p class="project-number">03 / Team workflow</p><h3>Release Notes</h3><p class="project-description">A collaborative release-planning space for product teams to shape updates, track approvals, and publish with clarity.</p><ul class="tech-list" aria-label="Technologies"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul><div class="project-links"><a class="project-link" href="https://github.com/your-username/release-notes" target="_blank" rel="noopener noreferrer">GitHub placeholder</a><a class="project-link" href="https://your-demo-domain.example/release-notes" target="_blank" rel="noopener noreferrer">Demo placeholder</a></div></article>
+        <p class="empty-state" hidden>No projects match this technology yet.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const projectsToggle = document.querySelector('.projects-toggle');
+    const projectShowcase = document.querySelector('#project-showcase');
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const projectCards = document.querySelectorAll('.project-card');
+    const emptyState = document.querySelector('.empty-state');
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    }
+
+    function setActiveFilter(selectedButton) {
+      const filter = selectedButton.dataset.filter;
+      let visibleCount = 0;
+      filterButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === selectedButton)));
+      projectCards.forEach((card) => {
+        const matches = filter === 'all' || card.dataset.technologies.split(' ').includes(filter);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      emptyState.hidden = visibleCount !== 0;
+    }
+
+    function setProjectShowcase(isOpen) {
+      projectShowcase.hidden = !isOpen;
+      projectsToggle.setAttribute('aria-expanded', String(isOpen));
+      projectsToggle.textContent = isOpen ? 'Close projects' : 'Explore projects';
+      if (isOpen) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        projectShowcase.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+
+    const savedTheme = localStorage.getItem('profile-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('profile-theme', nextTheme);
+    });
+    projectsToggle.addEventListener('click', () => setProjectShowcase(projectShowcase.hidden));
+    filterButtons.forEach((button) => button.addEventListener('click', () => setActiveFilter(button)));
+  </script>
+</body>
+</html>
